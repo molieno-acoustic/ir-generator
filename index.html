@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-IR Batch Processor Pro</title>
+    <title>Multi-IR Batch Processor for NOE</title>
     <style>
         :root {
             --primary-color: #1a73e8;
@@ -35,7 +35,7 @@
         }
 
         h1 { margin: 0; color: var(--primary-color); font-size: 1.8rem; }
-        h3 { font-size: 1rem; margin-bottom: 10px; color: #5f6368; }
+        h3 { font-size: 0.95rem; margin-bottom: 8px; color: #5f6368; border-left: 3px solid #ccc; padding-left: 8px; }
 
         .file-section {
             display: grid;
@@ -122,40 +122,34 @@
             white-space: pre-wrap;
         }
 
-        /* サマリーテーブル */
         .table-container {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 20px;
             margin-bottom: 25px;
-            max-height: 400px;
+            max-height: 250px;
             overflow-y: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         th {
             background: #f1f3f4;
             position: sticky;
             top: 0;
-            padding: 10px;
+            padding: 8px;
             text-align: left;
             border-bottom: 2px solid var(--border-color);
         }
 
-        td {
-            padding: 8px 10px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
+        td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
         .clip-warn { color: #d93025; font-weight: bold; background: #fce8e6; }
 
-        /* グラフエリア */
         .visual-section {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -166,6 +160,7 @@
 
         .channel-selector-bar {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 15px;
             background: #e8f0fe;
@@ -176,12 +171,14 @@
 
         canvas {
             width: 100%;
-            height: 100px;
             background: #000;
             border-radius: 4px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             display: block;
         }
+        #canvasOrig, #canvasRec { height: 70px; }
+        #canvasIRRaw { height: 150px; }
+        #waveformCanvas { height: 180px; }
 
         .status-badge {
             padding: 4px 12px;
@@ -197,19 +194,19 @@
 
 <div class="container">
     <header>
-        <h1>Multi-IR Batch Processor Pro</h1>
+        <h1>Multi-IR Batch Processor for NOE</h1>
     </header>
 
     <div class="file-section">
         <div class="drop-zone" id="dropZoneOrig">
             <h3>再生音源 (Reference)</h3>
-            <p>スイープ等の信号ファイルを選択</p>
+            <p>クリックまたはファイルをドロップ</p>
             <div class="file-name" id="nameOrig">未選択</div>
             <input type="file" id="originalFile" hidden accept=".wav">
         </div>
         <div class="drop-zone" id="dropZoneRec">
             <h3>録音音源 (Recorded)</h3>
-            <p>複数ファイルをドロップ可能</p>
+            <p>複数ファイルを一括ドロップ</p>
             <div class="file-name" id="nameRec">未選択</div>
             <input type="file" id="recordedFile" hidden accept=".wav" multiple>
         </div>
@@ -264,36 +261,35 @@
                     <th>Peak Time (ms)</th>
                 </tr>
             </thead>
-            <tbody id="resultTableBody">
-                </tbody>
+            <tbody id="resultTableBody"></tbody>
         </table>
     </div>
 
     <div class="visual-section">
         <div class="channel-selector-bar">
-            <label for="viewChannelSelect" style="font-weight:bold;">📊 波形プレビュー (選択中のファイル):</label>
-            <select id="viewChannelSelect" disabled>
-                <option value="0">解析後に選択可能</option>
-            </select>
+            <span style="font-weight:bold;">📊 プレビュー切替:</span>
+            <select id="viewFileSelect" disabled><option>ファイルを選択...</option></select>
+            <select id="viewChannelSelect" disabled><option>Chを選択...</option></select>
         </div>
+
         <h3>再生音源 (Reference)</h3>
         <canvas id="canvasOrig"></canvas>
+        
         <h3>録音音源 (FFT直前)</h3>
         <canvas id="canvasRec"></canvas>
-        <h3>インパルス応答 (IR)</h3>
-        <canvas id="waveformCanvas" style="height: 180px;"></canvas>
+
+        <h3>インパルス応答 (Raw波形 / ズーム)</h3>
+        <canvas id="canvasIRRaw"></canvas>
+        
+        <h3>インパルス応答 (ETC / ズーム)</h3>
+        <canvas id="waveformCanvas"></canvas>
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/wavefile@11.0.0/dist/wavefile.min.js"></script>
-<script>
-    var module = { exports: {} };
-    var exports = module.exports;
-</script>
+<script>var module = { exports: {} }; var exports = module.exports;</script>
 <script src="https://cdn.jsdelivr.net/npm/fft.js@4.0.4/lib/fft.js"></script>
-<script>
-    var FFT = module.exports;
-</script>
+<script>var FFT = module.exports;</script>
 <script src="main.js"></script>
 </body>
 </html>
